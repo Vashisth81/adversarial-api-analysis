@@ -1,0 +1,36 @@
+[
+  {
+    "path": "/api/users/me",
+    "method": "GET",
+    "checks": ["exposure"]
+  },
+  {
+    "path": "/api/users/1",
+    "method": "GET",
+    "checks": ["bola"],
+    "bola_template": "/api/users/{id}",
+    "own_id": 1
+  },
+  {
+    "path": "/api/users/1/profile",
+    "method": "PUT",
+    "checks": ["mass_assignment"]
+  },
+  {
+    "path": "/api/auth/login",
+    "method": "POST",
+    "checks": ["rate_limit"]
+  },
+  {
+    "path": "/api/orders",
+    "method": "GET",
+    "checks": ["exposure", "bola"],
+    "bola_template": "/api/orders/{id}",
+    "own_id": 1
+  },
+  {
+    "path": "/api/payments",
+    "method": "POST",
+    "checks": ["mass_assignment", "rate_limit"]
+  }
+]
